@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Aluno</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="container">
+        <form class="formulario" action="/cadastrar-aluno" method="POST">
+            <h1>Cadastrar Aluno</h1>
+
+            <label for="nome">Nome do Aluno</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="data_nascimento">Data de Nascimento</label>
+            <input type="date" id="data_nascimento" name="data_nascimento" required>
+
+           <label for="email">Email</label>
+           <input type="text" id="email" name="email" required>
+
+           <label for="numero_turma">Número da Turma</label>
+           <input type="text" id="numero_turma" name="numero_turma" required>
+
+
+            <button type="submit">Salvar</button>
+        </form>
+    </main>
+
+
+<script>
+    const parametros = new URLSearchParams(window.location.search);
+
+    if (parametros.get("sucesso") === "true") {
+        alert("Aluno cadastrado com sucesso!");
+    }
+</script>
+</body>
+</html>
